@@ -31,8 +31,12 @@ import matplotlib.pyplot as plt
 
 # In[5]:
 
+import os
 
-df_main = pd.read_csv('UCI Breast Cancer Wisconsin\data.csv')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+df_main = pd.read_csv(os.path.join(
+    BASE_DIR, 'UCI Breast Cancer Wisconsin', 'data.csv'))
+
 df_main.head()
 
 # In[8]:
@@ -188,8 +192,6 @@ roc_auc = auc(fpr, tpr)
 print("ROC AUC:", roc_auc)
 
 # In[51]:
-
-
 
 
 plt.plot(fpr, tpr)
