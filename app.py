@@ -182,8 +182,16 @@ print(cm)
 # In[50]:
 
 
-auc = roc_auc_score(y_test, y_prob)
-print("AUC:", auc)
+# auc = roc_auc_score(y_test, y_prob)
+# print("AUC:", auc)
+auc_score = roc_auc_score(y_test, y_prob)
+print("AUC:", auc_score)
+
+# In[52]:
+fpr, tpr, thresholds = roc_curve(y_test, y_prob)
+
+roc_auc = auc(fpr, tpr)   # now this correctly calls the sklearn function
+print("ROC AUC:", roc_auc)
 
 # In[52]:
 fpr, tpr, thresholds = roc_curve(y_test, y_prob)
